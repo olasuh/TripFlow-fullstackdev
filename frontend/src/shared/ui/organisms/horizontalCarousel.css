@@ -1,0 +1,56 @@
+/* Native horizontal scrolling; no autoplay, drag interception or page overflow. */
+.tf-carousel { width: 100%; min-width: 0; }
+.tf-carousel-track {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 4px;
+  scroll-padding-inline: 4px;
+}
+.tf-carousel-track::-webkit-scrollbar { display: none; }
+.tf-carousel-track:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 16px; }
+.tf-carousel-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 0 min(78%, 15rem);
+  scroll-snap-align: start;
+}
+.tf-carousel-item > * { flex: 1 1 auto; min-width: 0; }
+.tf-carousel-item:only-child { flex-basis: min(100%, 22rem); }
+.tf-carousel-controls { display: none; }
+.tf-carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+.tf-carousel-arrow:hover:not(:disabled) { background: var(--surface-muted); }
+.tf-carousel-arrow:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tf-carousel-arrow:disabled { opacity: .4; cursor: default; }
+@media (min-width: 640px) {
+  .tf-carousel-track { gap: 12px; }
+  .tf-carousel-item { flex-basis: min(100%, 16rem); }
+  .tf-carousel-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-carousel-track { scroll-behavior: auto; }
+  .tf-carousel-arrow { transition: none; }
+}
