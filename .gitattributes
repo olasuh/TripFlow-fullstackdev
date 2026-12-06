@@ -1,0 +1,5 @@
+# Preserve Linux-compatible deployment files.
+*.sh text eol=lf
+/Dockerfile text eol=lf
+/deployment/apache.conf text eol=lf
+/railway.toml text eol=lf

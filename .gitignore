@@ -1,0 +1,18 @@
+# Frontend dependencies and generated output
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+/frontend/.vite/
+/frontend/.vercel/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Backend dependencies and generated output
+/backend/vendor/
+/backend/node_modules/
+
+# Logs
+*.log

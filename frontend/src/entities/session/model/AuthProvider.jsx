@@ -9,6 +9,15 @@ import {
 import axios from "axios";
 import { api, initializeCsrfCookie } from "../../../shared/api/client";
 const AuthContext = createContext(null);
+
+const authPrefix =
+  import.meta.env.VITE_AUTH_PROXY === "true" ? "/api/auth" : "";
+
+const authEndpoints = {
+  login: `${authPrefix}/login`,
+  register: `${authPrefix}/register`,
+  logout: `${authPrefix}/logout`,
+};
 /** In-memory user identity only; httpOnly session cookie belongs to Laravel. */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -39,7 +48,7 @@ export function AuthProvider({ children }) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
         const url = error.config?.url ?? "";
         // A failed identity fetch also invalidates in-memory authenticated state.
-        if (!["/login", "/register"].includes(url)) {
+        if (![authEndpoints.login, authEndpoints.register].includes(url)) {
           setUser(null);
           setStatus("guest");
         }
@@ -50,14 +59,14 @@ export function AuthProvider({ children }) {
   }, []);
   const login = useCallback(async (credentials) => {
     await initializeCsrfCookie();
-    const { data } = await api.post("/login", credentials);
+    const { data } = await api.post(authEndpoints.login, credentials);
     setUser(data.data);
     setStatus("authenticated");
     return data.data;
   }, []);
   const register = useCallback(async (payload) => {
     await initializeCsrfCookie();
-    await api.post("/register", payload);
+    await api.post(authEndpoints.register, payload);
     // Deliberately guest: registration must redirect to login, no auto-login.
   }, []);
   const updateProfile = useCallback(async (payload) => {
@@ -70,7 +79,7 @@ export function AuthProvider({ children }) {
   }, []);
   const logout = useCallback(async () => {
     await initializeCsrfCookie();
-    await api.post("/logout");
+    await api.post(authEndpoints.logout);
     setUser(null);
     setStatus("guest");
   }, []);
