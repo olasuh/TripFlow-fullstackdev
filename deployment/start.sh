@@ -12,10 +12,21 @@ case "${DB_HOST:-}" in *.railway.internal) ;; *) fail 'Private Railway DB host r
 [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}" ] && [ -n "${DB_PORT:-}" ] || fail 'Database variables missing'
 [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ] || fail 'Generate Railway HTTPS domain first'
 [ "${RAILWAY_VOLUME_MOUNT_PATH:-}" = /var/www/html/storage ] || fail 'Attach persistent storage volume at /var/www/html/storage'
-# Domain is assigned by Railway. Use one HTTPS origin for SPA and API.
+# Preserve Railway's existing origin during frontend migration.
 export APP_URL="https://${RAILWAY_PUBLIC_DOMAIN}"
 export FRONTEND_URL="$APP_URL"
 export SANCTUM_STATEFUL_DOMAINS="$RAILWAY_PUBLIC_DOMAIN"
+
+# Optional, explicitly trusted Vercel frontend origin.
+export VERCEL_FRONTEND_URL="${VERCEL_FRONTEND_URL:-}"
+
+if [ -n "$VERCEL_FRONTEND_URL" ]; then
+  printf '%s\n' "$VERCEL_FRONTEND_URL" | grep -Eq '^https://[a-z0-9]([a-z0-9-]*[a-z0-9])?\.vercel\.app$' \
+    || fail 'VERCEL_FRONTEND_URL must be an exact HTTPS Vercel origin'
+
+  VERCEL_FRONTEND_HOST="${VERCEL_FRONTEND_URL#https://}"
+  export SANCTUM_STATEFUL_DOMAINS="${RAILWAY_PUBLIC_DOMAIN},${VERCEL_FRONTEND_HOST}"
+fi
 export SESSION_DRIVER=file SESSION_COOKIE=tripflow_session SESSION_SECURE_COOKIE=true SESSION_SAME_SITE=lax SESSION_PATH=/ SESSION_DOMAIN= SESSION_ENCRYPT=false
 export CACHE_STORE=file QUEUE_CONNECTION=sync FILESYSTEM_DISK=local
 export FILESYSTEM_LOCAL_ROOT=/var/www/html/storage/app/private FILESYSTEM_PUBLIC_ROOT=/var/www/html/storage/app/public
