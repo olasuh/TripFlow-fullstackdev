@@ -34,8 +34,8 @@ function UserDashboard() {
     <header className="min-w-0 py-1 sm:py-2">
       <PageIntroduction description="Rencanakan perjalanan dan pantau tagihanmu."/>
     </header>
-    <DashboardCalendar />
     <QuickActions page="home"/>
+    <DashboardCalendar />
     {loading && <div role="status" aria-label={tr("Memuat dashboard")} className="space-y-4"><Skeleton className="h-32 rounded-2xl"/><Skeleton className="h-44 rounded-2xl"/><Skeleton className="h-32 rounded-2xl"/></div>}
     {error && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm"><span>{tr(error)}</span><Button variant="outline" onClick={refresh}>{tr("Coba lagi")}</Button></div>}
     {!loading && !error && result && <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-6">

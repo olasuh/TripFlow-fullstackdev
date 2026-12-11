@@ -78,6 +78,46 @@ final class DashboardController extends Controller
         ]])->header('Cache-Control', 'private, no-store');
     }
 
+    /** Calendar activities from trips visible to the authenticated user. */
+    public function calendarActivities(Request $request): JsonResponse
+    {
+        $actor = $request->user();
+        abort_unless($actor?->role === 'user', 403);
+
+        $validated = $request->validate([
+            'from' => ['required', 'date_format:Y-m-d'],
+            'to' => ['required', 'date_format:Y-m-d', 'after_or_equal:from'],
+        ]);
+
+        $from = \Carbon\CarbonImmutable::createFromFormat('!Y-m-d', $validated['from']);
+        $to = \Carbon\CarbonImmutable::createFromFormat('!Y-m-d', $validated['to']);
+        abort_if($from->diffInDays($to) > 62, 422, 'Rentang tanggal terlalu panjang.');
+
+        $id = (int) $actor->getKey();
+        $visible = Trip::query()
+            ->where(function (Builder $query) use ($id): void {
+                $query->where('owner_user_id', $id)
+                    ->orWhereHas('memberships', fn (Builder $members) => $members->where('user_id', $id));
+            })
+            ->notHiddenFor($id);
+
+        $activities = DB::table('itinerary_items as i')
+            ->join('trips as t', 't.id', '=', 'i.trip_id')
+            ->whereIn('i.trip_id', $visible->select('trips.id')->toBase())
+            ->whereBetween('i.activity_date', [$validated['from'], $validated['to']])
+            ->orderBy('i.activity_date')
+            ->orderBy('i.start_time')
+            ->orderBy('i.sort_order')
+            ->orderBy('i.id')
+            ->get([
+                'i.id', 'i.trip_id', 'i.title', 'i.activity_date',
+                'i.start_time', 'i.end_time', 'i.is_completed', 't.title as trip_title',
+            ]);
+
+        return response()->json(['data' => $activities])
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function show(Request $request): JsonResponse
     {
         $actor = $request->user();
