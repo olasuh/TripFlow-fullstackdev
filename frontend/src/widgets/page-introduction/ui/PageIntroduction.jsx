@@ -10,7 +10,7 @@ export function greetingForHour(hour) {
 }
 
 /** Presentation only; no network, session mutation or persisted identity. */
-export function PageIntroduction({ description }) {
+export function PageIntroduction({ description, mobileTitle }) {
   const { user } = useAuth();
   const { t: tr } = useLanguage();
   const [hour, setHour] = useState(() => new Date().getHours());
@@ -32,7 +32,8 @@ export function PageIntroduction({ description }) {
   const name = typeof user?.name === 'string' ? user.name.trim().split(/\s+/)[0] : '';
   const greeting = tr(greetingForHour(hour));
   return <div className="min-w-0">
-    <p data-page-greeting="true" className="font-editorial italic font-normal break-words text-[28px] leading-[1.2] tracking-[-0.03em] text-[var(--text)] lg:text-[34px] lg:tracking-[-0.04em]">{greeting}{name ? `, ${name}` : ''}.</p>
+    {mobileTitle && <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)] lg:hidden">{tr(mobileTitle)}</h1>}
+    <p data-page-greeting="true" className={`${mobileTitle ? "hidden lg:block" : ""} font-editorial italic font-normal break-words text-[24px] leading-[1.2] tracking-[-0.03em] text-[var(--text)] lg:text-[34px] lg:tracking-[-0.04em]`}>{greeting}{name ? `, ${name}` : ''}.</p>
     <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--muted)]">{tr(description)}</p>
   </div>;
 }

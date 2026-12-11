@@ -106,7 +106,12 @@ export function QuickActions({ page = 'home' }) {
     close();
     navigate(destination,{state:{quickExpense:kind}});
   }
-  const trigger = (name, Icon, text, variant, ref) => <Button ref={ref} size="sm" variant={variant} className="w-full sm:w-auto gap-1.5" aria-expanded={open===name} aria-controls={open===name?`${uid}-${name}`:undefined} onClick={()=>toggle(name)}><Icon {...iconProps}/><span className="min-w-0">{text}</span>{open===name?<ChevronUp size={14} aria-hidden="true" className="shrink-0"/>:<ChevronDown size={14} aria-hidden="true" className="shrink-0"/>}</Button>;
+  const trigger = (name, Icon, text, variant, ref) => <Button ref={ref} size="sm" variant={variant} className="w-full sm:w-auto gap-1.5" aria-label={text} aria-expanded={open===name} aria-controls={open===name?`${uid}-${name}`:undefined} onClick={()=>toggle(name)}><Icon {...iconProps}/><span className="min-w-0">
+  {page === 'home' ? <>
+    <span className="sm:hidden">{name === 'trip' ? (language === 'en' ? 'Trip' : 'Perjalanan') : (language === 'en' ? 'Expense' : 'Pengeluaran')}</span>
+    <span className="hidden sm:inline">{text}</span>
+  </> : text}
+</span>{open===name?<ChevronUp size={14} aria-hidden="true" className="shrink-0"/>:<ChevronDown size={14} aria-hidden="true" className="shrink-0"/>}</Button>;
   const choice = (Icon, text, onClick) => <button type="button" className={itemClass} onClick={onClick}><Icon {...iconProps}/><span className="min-w-0 break-words">{text}</span></button>;
   const panelClass = 'quick-action-popover absolute top-full z-20 mt-2 w-[min(240px,calc(100vw-32px))] rounded-2xl border border-[var(--border)] p-1.5 text-[var(--text)]';
   const home = page==='home';

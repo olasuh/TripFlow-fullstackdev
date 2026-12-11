@@ -39,7 +39,7 @@ class Trip extends Model
         };
     }
 
-    protected $fillable = ['owner_user_id', 'title', 'description', 'destination', 'start_date', 'end_date', 'trip_type', 'status', 'invitation_code', 'ended_at'];
+    protected $fillable = ['cover_preset', 'owner_user_id', 'title', 'description', 'destination', 'start_date', 'end_date', 'trip_type', 'status', 'invitation_code', 'ended_at'];
 
     protected function casts(): array
     {

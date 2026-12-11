@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\Trip;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Validator;
 
@@ -42,6 +43,7 @@ class UpdateTripRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'cover_preset' => ['sometimes', 'nullable', Rule::in(['beach', 'mountain', 'city'])],
             'title' => ['sometimes', 'required', 'string', 'max:160'],
             'destination' => ['sometimes', 'nullable', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string', 'max:2000'],

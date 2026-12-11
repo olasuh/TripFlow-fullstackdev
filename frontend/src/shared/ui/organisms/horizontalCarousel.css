@@ -54,3 +54,21 @@
   .tf-carousel-track { scroll-behavior: auto; }
   .tf-carousel-arrow { transition: none; }
 }
+
+/* Trip cards: compact mobile carousel */
+@media (max-width: 639px) {
+  .tf-carousel-item:has(> article[data-density="compact"]) {
+    flex-basis: min(75%, 15rem);
+  }
+
+  .tf-carousel-item:only-child:has(> article[data-density="compact"]) {
+    flex-basis: min(75%, 15rem);
+  }
+}
+
+/* Trip card: single item on desktop */
+@media (min-width: 1024px) {
+  .tf-carousel-item:only-child:has(> article[data-density="compact"]) {
+    flex-basis: min(100%, 16rem);
+  }
+}
