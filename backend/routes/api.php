@@ -31,6 +31,7 @@ Route::prefix('v1')->group(function (): void {
             }
         });
         Route::get('/dashboard', [DashboardController::class, 'show']);
+        Route::get('/dashboard/calendar', [DashboardController::class, 'calendarActivities']);
         Route::get('/dashboard/finance/{category}', [DashboardController::class, 'financeDetails']);
         Route::get('/me', [SessionController::class, 'me']);
         Route::patch('/me', [ProfileController::class, 'update']);
