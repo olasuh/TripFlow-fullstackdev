@@ -6,13 +6,13 @@
 
 Aplikasi web perencanaan perjalanan pribadi dan kelompok dengan pengelolaan itinerary, anggaran, pembagian tagihan, dan konfirmasi pembayaran dalam satu platform.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white) ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white) ![Railway](https://img.shields.io/badge/Railway-Hosting-0B0D0E?logo=railway&logoColor=white) ![Status](https://img.shields.io/badge/Release-Academic%20Preview-426B87)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white) ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-Frontend-000000?logo=vercel) ![Railway](https://img.shields.io/badge/Railway-Backend-0B0D0E?logo=railway&logoColor=white) ![Status](https://img.shields.io/badge/Release-Academic%20Preview-426B87)
 
-[**Buka aplikasi**](https://tripflow-production-aeedcf24.up.railway.app) · [Fitur](#fitur-utama) · [Arsitektur](#arsitektur-sistem) · [Status pengujian](#status-pengujian)
+[**Buka aplikasi**](https://tripflow-omega.vercel.app) · [Fitur](#fitur-utama) · [Arsitektur](#arsitektur-sistem) · [Status pengujian](#status-pengujian)
 
 </div>
 
-![Landing page TripFlow pada deployment Railway](docs/screenshots/landing.webp)
+![Landing page TripFlow](docs/screenshots/landing.webp)
 
 ## Tentang TripFlow
 
@@ -38,20 +38,7 @@ TripFlow mencatat dan membantu mengonfirmasi pembayaran antarpengguna; aplikasi 
 
 ## Arsitektur sistem
 
-```mermaid
-flowchart TD
-    U[Browser desktop dan mobile] -->|HTTPS| A
-    subgraph R[Railway Web Service]
-        A[Apache] --> F[React SPA / Vite build]
-        A --> B[Laravel REST API + Sanctum]
-    end
-    B -->|Private network| D[(MySQL Railway)]
-    B --> S[(Persistent storage: sesi dan bukti pembayaran)]
-    B -. Rencana integrasi cloud .-> O[PaddleOCR worker]
-    G[GitHub private repository] -->|Docker build| A
-```
-
-Frontend dan backend disajikan dari satu origin melalui Apache. React menangani antarmuka, sedangkan Laravel menyediakan REST API, autentikasi sesi Sanctum, validasi, otorisasi, dan logika bisnis. MySQL menyimpan data aplikasi; volume Railway menyediakan penyimpanan persisten untuk sesi dan bukti pembayaran. Vercel tidak digunakan pada deployment ini.
+Frontend React berjalan di Vercel. Permintaan API dan autentikasi diteruskan ke backend Laravel di Railway. Database MySQL dan volume penyimpanan juga berada di Railway.
 
 ## Teknologi
 
@@ -60,7 +47,7 @@ Frontend dan backend disajikan dari satu origin melalui Apache. React menangani 
 | Frontend | React, Vite, JavaScript, Tailwind CSS, React Router, Axios, Lucide |
 | Backend | PHP 8.3, Laravel 13, Laravel Sanctum |
 | Database | MySQL |
-| Infrastruktur | Docker, Apache, Railway, GitHub |
+| Infrastruktur | Vercel, Docker, Apache, Railway, GitHub |
 | OCR lokal | Python, PaddleOCR, PaddlePaddle |
 
 ## Struktur repository
@@ -93,9 +80,9 @@ Repository ini adalah paket deployment terpisah dari repository development utam
 
 ## Deployment
 
-Aplikasi dipublikasikan di [Railway](https://tripflow-production-aeedcf24.up.railway.app) melalui Docker build dari GitHub. Konfigurasi di `railway.toml` menggunakan endpoint `/api/v1/health` sebagai health check.
+Frontend tersedia di [TripFlow](https://tripflow-omega.vercel.app) melalui Vercel. Backend Laravel dan database MySQL berjalan di Railway.
 
-Untuk menyiapkan deployment serupa, gunakan database MySQL terpisah, konfigurasi production dengan debug nonaktif, APP_KEY baru yang disimpan sebagai secret, port `8080`, domain HTTPS Railway, dan volume pada `/var/www/html/storage`. Isi variabel koneksi database menggunakan referensi service MySQL Railway, bukan kredensial di source. Startup script memvalidasi target database dan menjalankan migrasi. Jangan gunakan database development untuk deployment.
+Konfigurasi frontend ada di `frontend/vercel.json`. Backend menggunakan Docker dan `railway.toml`, dengan `/api/v1/health` sebagai health check.
 
 ## Status pengujian
 
