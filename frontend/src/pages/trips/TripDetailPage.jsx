@@ -6,6 +6,7 @@ import { TripArchiveActions } from '../../features/trip-archive/ui/TripArchiveAc
 import { endTrip, getInvitationCode, getTrip } from '../../entities/trip/api/trips';
 import { tripDate } from '../../entities/trip/model/types';
 import { TripStatusBadge } from '../../entities/trip/ui/TripStatusBadge';
+import { tripCoverImages } from '../../entities/trip/ui/TripCoverPicker';
 import { describeHttpError } from '../../shared/api/client';
 import { Badge } from '../../shared/ui/atoms/Badge';
 import { Button, buttonStyles } from '../../shared/ui/atoms/Button';
@@ -191,6 +192,13 @@ export function TripDetailPage() {
     return <div className="min-w-0 space-y-3 sm:space-y-4">
     <Link to="/app/trips" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--text)]"><ArrowLeft size={16}/>{" " + tr("Kembali ke perjalanan")}</Link>
     <header className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+      {tripCoverImages[trip.cover_preset] && (
+        <img
+          src={tripCoverImages[trip.cover_preset]}
+          alt=""
+          className="aspect-[16/9] max-h-80 w-full object-cover"
+        />
+      )}
       <div className="tf-trip-summary p-3 sm:p-4">
         <div className="flex flex-wrap items-start justify-between gap-3"><div className="flex flex-wrap items-center gap-2"><Badge>{trip.trip_type === 'group' ? tr('Kelompok') : tr('Pribadi')}</Badge><TripStatusBadge trip={trip}/>{trip.is_owner && <Badge>{tr("Pemilik")}</Badge>}</div></div>
         <div className="flex items-start justify-between gap-3"><h1 className="min-w-0 break-words text-[28px] font-bold tracking-tight sm:text-[32px]">{trip.title}</h1>{trip.trip_type === "group" && trip.chat_available === true && <TripChat key={trip.id} trip={trip} onOpenTrip={id => navigate(`/app/trips/${id}`)}/>}</div>

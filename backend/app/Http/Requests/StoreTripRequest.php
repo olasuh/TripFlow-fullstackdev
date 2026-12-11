@@ -29,6 +29,7 @@ class StoreTripRequest extends FormRequest
         $todayWib = now('Asia/Jakarta')->toDateString();
 
         return [
+            'cover_preset' => ['nullable', Rule::in(['beach', 'mountain', 'city'])],
             'title' => ['required', 'string', 'max:160'],
             'destination' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],

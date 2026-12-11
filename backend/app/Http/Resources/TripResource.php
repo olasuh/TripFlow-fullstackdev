@@ -13,6 +13,7 @@ class TripResource extends JsonResource
 
         return [
             'id' => $this->id,
+            'cover_preset' => $this->cover_preset,
             'title' => $this->title,
             'destination' => $this->destination,
             'description' => $this->description,

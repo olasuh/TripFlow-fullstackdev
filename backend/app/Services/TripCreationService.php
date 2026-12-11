@@ -20,6 +20,7 @@ final class TripCreationService
             try {
                 return DB::transaction(function () use ($creator, $validated, $code): Trip {
                     $trip = Trip::query()->create([
+                        'cover_preset' => $validated['cover_preset'] ?? null,
                         'owner_user_id' => $creator->getKey(),
                         'title' => $validated['title'],
                         'destination' => $validated['destination'] ?? null,

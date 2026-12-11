@@ -4,14 +4,16 @@ import { Link } from 'react-router';
 import { Badge } from '../../../shared/ui/atoms/Badge';
 import { tripDate } from '../model/types';
 import { TripStatusBadge } from './TripStatusBadge';
-export function TripCard({ trip, upcoming = false, compact = false, actions = null }) {
+import { tripCoverImages } from './TripCoverPicker';
+export function TripCard({ trip, upcoming = false, compact = false, actions = null, to, ariaLabel, extraBadge = null }) {
   const { t: tr, locale } = useLanguage();
     return (<article className="relative min-w-0 h-full" data-density={compact ? "compact" : undefined}>
-      <Link to={`/app/trips/${trip.id}`} aria-label={trip.title} className={`flex h-full min-w-0 flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)] ${compact ? "p-3 sm:p-4" : "p-5 sm:p-6"}`}>
+      <Link to={to ?? `/app/trips/${trip.id}`} aria-label={ariaLabel ?? trip.title} className={`flex h-full min-w-0 flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)] ${compact ? "p-3 sm:p-4" : "p-5 sm:p-6"}`}>
+      {tripCoverImages[trip.cover_preset] && <img src={tripCoverImages[trip.cover_preset]} alt="" className="mb-3 h-28 w-full rounded-xl object-cover sm:h-36 lg:h-auto lg:aspect-[16/9]"/>}
       <div className={`flex items-start justify-between gap-3 ${actions ? "pr-11" : ""}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Badge>{trip.trip_type === 'group' ? tr('Kelompok') : tr('Pribadi')}</Badge>
-          <TripStatusBadge trip={trip} upcoming={upcoming}/>
+          <TripStatusBadge trip={trip} upcoming={upcoming}/>{extraBadge}
         </div>
       </div>
       <h3 className={`break-words tracking-tight ${compact ? "mt-1 text-sm font-medium [overflow-wrap:anywhere] sm:text-base" : "mt-3 text-lg font-bold"}`}>

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, Save } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { updateTrip } from '../../../entities/trip/api/trips';
+import { TripCoverPicker } from '../../../entities/trip/ui/TripCoverPicker';
 import { todayWib } from '../../../entities/trip/model/types';
 import { describeHttpError } from '../../../shared/api/client';
 import { useUnsavedChangesGuard } from '../../../shared/lib/useUnsavedChangesGuard';
@@ -12,7 +13,7 @@ import { DateInput } from '../../../shared/ui/atoms/DateInput';
 import { formatIsoDate, parseDateDraft } from '../../../shared/lib/dateInput';
 import { FormField } from '../../../shared/ui/molecules/FormField';
 function fromTrip(trip) {
-    return { title: trip.title, destination: trip.destination ?? '', description: trip.description ?? '', start_date: formatIsoDate(trip.start_date), end_date: formatIsoDate(trip.end_date) };
+    return { cover_preset: trip.cover_preset ?? null, title: trip.title, destination: trip.destination ?? '', description: trip.description ?? '', start_date: formatIsoDate(trip.start_date), end_date: formatIsoDate(trip.end_date) };
 }
 export function EditTripForm({ trip }) {
   const { t: tr } = useLanguage();
@@ -114,6 +115,7 @@ export function EditTripForm({ trip }) {
       </FormField>
     </div>
     <p className="text-xs leading-6 text-[var(--muted)]">{tr("Tanggal menggunakan WIB. Tanggal mulai historis boleh dipertahankan tanpa diubah; rentang tidak boleh mengecualikan aktivitas itinerary yang sudah tersimpan.")}</p>
+    <TripCoverPicker value={form.cover_preset} onChange={value => set('cover_preset', value)} disabled={saving}/>
     <FormField id="edit-trip-description" label={tr("Deskripsi")} error={errors.description} helper={tr("Opsional, maksimal 2000 karakter.")}>
       <textarea id="edit-trip-description" value={form.description ?? ''} maxLength={2000} disabled={saving} aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? 'edit-trip-description-error' : undefined} className={textareaClass} onChange={e => set('description', e.target.value)}/>
     </FormField>

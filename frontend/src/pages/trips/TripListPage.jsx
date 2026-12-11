@@ -47,7 +47,7 @@ export function TripListPage() {
     const setPage = (next) => setSearch({ status: mode, page: String(next) });
     return <div className="min-w-0 space-y-5 sm:space-y-6">
     <div className="flex flex-wrap items-start justify-between gap-3 py-1 sm:py-2">
-      <PageIntroduction description="Rencanakan dan kelola perjalananmu."/>
+      <PageIntroduction mobileTitle="Perjalanan" description="Rencanakan dan kelola perjalananmu."/>
       <QuickActions page="trips"/>
     </div>
     <div role="group" aria-label={tr("Filter perjalanan")} className="tf-trip-status-filter">

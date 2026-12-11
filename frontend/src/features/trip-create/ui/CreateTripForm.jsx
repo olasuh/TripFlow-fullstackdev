@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, CalendarDays, Luggage, UsersRound } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { createTrip } from '../../../entities/trip/api/trips';
+import { TripCoverPicker } from '../../../entities/trip/ui/TripCoverPicker';
 import { todayWib } from '../../../entities/trip/model/types';
 import { describeHttpError } from '../../../shared/api/client';
 import { useUnsavedChangesGuard } from '../../../shared/lib/useUnsavedChangesGuard';
@@ -12,7 +13,7 @@ import { DateInput } from '../../../shared/ui/atoms/DateInput';
 import { parseDateDraft } from '../../../shared/lib/dateInput';
 import { FormField } from '../../../shared/ui/molecules/FormField';
 import { useToast } from '../../../shared/ui/organisms/ToastProvider';
-const initial = { title: '', destination: '', description: '', trip_type: 'personal', start_date: '', end_date: '' };
+const initial = { title: '', destination: '', description: '', trip_type: 'personal', start_date: '', end_date: '', cover_preset: null };
 export function CreateTripForm() {
   const { t: tr } = useLanguage();
     const navigate = useNavigate();
@@ -136,6 +137,7 @@ export function CreateTripForm() {
           </FormField>
         </div>
         <p className="-mt-2 flex items-center gap-2 text-xs text-[var(--muted)]"><CalendarDays size={14} aria-hidden="true"/>{" " + tr("Tanggal menggunakan WIB (Asia/Jakarta). Tanggal mulai paling awal hari ini.")}</p>
+        <TripCoverPicker value={form.cover_preset} onChange={value => set('cover_preset', value)} disabled={saving || Boolean(created)}/>
         <FormField id="trip-description" label={tr("Deskripsi")} error={errors.description} helper={tr("Opsional, maksimal 2000 karakter.")}>
           <textarea id="trip-description" className={inputClass} rows={4} value={form.description ?? ''} maxLength={2000} onChange={(e) => set('description', e.target.value)} placeholder={tr("Apa yang ingin kamu lakukan selama perjalanan?")} disabled={saving || Boolean(created)} aria-invalid={Boolean(errors.description)}/>
         </FormField>
